@@ -1,0 +1,171 @@
+{
+  "evaluation_2_held_out_ledger": {
+    "held_out_documents": [
+      "CDSCO NSQ ALERT FOR THE MONTH OF June 2025",
+      "STATE NSQ ALERT FOR THE MONTH OF June 2025",
+      "List of spurious Drugs  for the month of June-2025"
+    ],
+    "raw_numbered_rows_in_pdfs": 189,
+    "extracted_records": 198,
+    "row_capture_ratio": 1.0476,
+    "field_completeness": {
+      "medicine_name": 0.9899,
+      "batch_number": 0.9646,
+      "manufacturer_name": 0.9596,
+      "expiry_date": 0.9646,
+      "failure_reason": 0.9646,
+      "alert_category": 1.0
+    },
+    "missing_field_rates": {
+      "medicine_name": 0.0101,
+      "batch_number": 0.0354,
+      "manufacturer_name": 0.0404,
+      "expiry_date": 0.0354
+    }
+  },
+  "evaluation_3_verification_engine": {
+    "note": "Evaluated real TypeScript verification engine and field parser against distortion-matched OCR outputs on val/test splits. On-device physical Android ML Kit OCR batch run remains pending physical device connection.",
+    "calibrated_thresholds": {
+      "exactNameConfirm": 0.45,
+      "exactMfrConfirm": 0.45,
+      "nameConflictThreshold": 0.32,
+      "mfrConflictThreshold": 0.32,
+      "fuzzyBatchMin": 0.68,
+      "nearMatchComposite": 0.56
+    },
+    "threshold_sweep": [
+      {
+        "thresholds": {
+          "exactNameConfirm": 0.45,
+          "exactMfrConfirm": 0.45,
+          "nameConflictThreshold": 0.32,
+          "mfrConflictThreshold": 0.32,
+          "fuzzyBatchMin": 0.68,
+          "nearMatchComposite": 0.56
+        },
+        "val_confirmed_recall": 0.8,
+        "val_confirmed_false_alert_rate": 0,
+        "val_combined_recall": 0.95,
+        "val_combined_false_alert_rate": 0.45
+      },
+      {
+        "thresholds": {
+          "exactNameConfirm": 0.55,
+          "exactMfrConfirm": 0.55,
+          "nameConflictThreshold": 0.32,
+          "mfrConflictThreshold": 0.32,
+          "fuzzyBatchMin": 0.68,
+          "nearMatchComposite": 0.56
+        },
+        "val_confirmed_recall": 0.8,
+        "val_confirmed_false_alert_rate": 0,
+        "val_combined_recall": 0.95,
+        "val_combined_false_alert_rate": 0.45
+      },
+      {
+        "thresholds": {
+          "exactNameConfirm": 0.65,
+          "exactMfrConfirm": 0.65,
+          "nameConflictThreshold": 0.32,
+          "mfrConflictThreshold": 0.32,
+          "fuzzyBatchMin": 0.68,
+          "nearMatchComposite": 0.62
+        },
+        "val_confirmed_recall": 0.8,
+        "val_confirmed_false_alert_rate": 0,
+        "val_combined_recall": 0.95,
+        "val_combined_false_alert_rate": 0.45
+      }
+    ],
+    "test_evaluation": {
+      "sample_count": 120,
+      "exact_batch_ocr_accuracy": 0.8583,
+      "character_error_rate": 0.0385,
+      "manual_review_rate": 0.3833,
+      "confirmed_match_metrics": {
+        "tp": 35,
+        "fp": 1,
+        "tn": 79,
+        "fn": 5,
+        "precision": 0.9722,
+        "recall": 0.875,
+        "specificity": 0.9875,
+        "false_alert_rate": 0.0125,
+        "f1_score": 0.9211
+      },
+      "combined_match_and_near_match_metrics": {
+        "tp": 38,
+        "fp": 38,
+        "tn": 42,
+        "fn": 2,
+        "precision": 0.5,
+        "recall": 0.95,
+        "specificity": 0.525,
+        "false_alert_rate": 0.475,
+        "f1_score": 0.6552
+      }
+    },
+    "speed_benchmark_10_batches": [
+      {
+        "record_id": "e11669b7b7bc0386",
+        "batch_number": "18242021A",
+        "outcome": "NEAR_MATCH",
+        "match_time_ms": 0.372
+      },
+      {
+        "record_id": "81e6ba48decdf6ac",
+        "batch_number": "GTL1317",
+        "outcome": "MATCH",
+        "match_time_ms": 0.135
+      },
+      {
+        "record_id": "60a22fdfa9a5084b",
+        "batch_number": "GTL1295",
+        "outcome": "MATCH",
+        "match_time_ms": 0.16
+      },
+      {
+        "record_id": "d0e7f286079d7241",
+        "batch_number": "GTL1316",
+        "outcome": "MATCH",
+        "match_time_ms": 0.176
+      },
+      {
+        "record_id": "573fab41d19dcc3f",
+        "batch_number": "111",
+        "outcome": "MATCH",
+        "match_time_ms": 0.136
+      },
+      {
+        "record_id": "2eb48a729d05902a",
+        "batch_number": "ONA12515",
+        "outcome": "MATCH",
+        "match_time_ms": 0.118
+      },
+      {
+        "record_id": "85d0e1ff3ac55d8e",
+        "batch_number": "MD23H27",
+        "outcome": "NEAR_MATCH",
+        "match_time_ms": 0.256
+      },
+      {
+        "record_id": "73cf46106290d89f",
+        "batch_number": "ES-24011/11",
+        "outcome": "MATCH",
+        "match_time_ms": 0.12
+      },
+      {
+        "record_id": "0c41d8e05ede3e93",
+        "batch_number": "2250946",
+        "outcome": "MATCH",
+        "match_time_ms": 0.137
+      },
+      {
+        "record_id": "c6412d0e0200a2ee",
+        "batch_number": "DBA12404",
+        "outcome": "MATCH",
+        "match_time_ms": 0.115
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+name: MediRecall CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  python-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Python dependencies
+        run: pip install -r data-pipeline/requirements.txt
+      - name: Run Python pipeline tests
+        working-directory: data-pipeline
+        run: pytest -v
+
+  backend-api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+      - name: Install and test backend
+        working-directory: backend
+        run: |
+          npm ci
+          npm run typecheck
+          npm run build
+          npm test
+
+  admin-dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: admin-dashboard/package-lock.json
+      - name: Install and build admin dashboard
+        working-directory: admin-dashboard
+        run: |
+          npm ci
+          npm run typecheck
+          npm run build
+
+  mobile-app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: mobile-app/package-lock.json
+      - name: Install, typecheck, and test mobile app
+        working-directory: mobile-app
+        run: |
+          npm ci --legacy-peer-deps
+          npm run typecheck
+          npm test

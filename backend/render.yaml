@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: medirecall-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DATASET_SIGNING_PRIVATE_KEY_HEX
+        sync: false
+      - key: DATASET_SIGNING_KEY_ID
+        value: medirecall-ed25519-v1

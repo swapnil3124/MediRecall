@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.jks
+*.keystore
+signing_keys/
+
+# Expo / React Native
+.expo/
+dist/
+web-build/
+mobile-app/android/
+mobile-app/ios/
+*.orig.*
+*.tsbuildinfo
+
+# Build outputs & logs
+build/
+.gradle/
+.cxx/
+.pytest_cache/
+coverage/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Large generated / temporary datasets
+datasets/raw_pdfs/*.pdf
+datasets/held_out/*.pdf
+datasets/synthetic_images/
+*.tmp
+.DS_Store
+Thumbs.db

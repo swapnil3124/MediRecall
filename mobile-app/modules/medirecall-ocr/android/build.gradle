@@ -1,0 +1,30 @@
+apply plugin: 'com.android.library'
+
+group = 'com.teamhelios.medirecall.ocr'
+version = '1.0.0'
+
+def expoModulesCorePlugin = new File(project(":expo-modules-core").projectDir.absolutePath, "ExpoModulesCorePlugin.gradle")
+apply from: expoModulesCorePlugin
+applyKotlinExpoModulesCorePlugin()
+useCoreDependencies()
+
+android {
+  namespace "com.teamhelios.medirecall.ocr"
+  compileSdk safeExtGet("compileSdkVersion", 36)
+
+  defaultConfig {
+    minSdkVersion safeExtGet("minSdkVersion", 24)
+    targetSdkVersion safeExtGet("targetSdkVersion", 36)
+  }
+
+  lintOptions {
+    abortOnError false
+  }
+}
+
+dependencies {
+  // Bundled Google ML Kit Text Recognition v2 (no Play Services download required)
+  implementation 'com.google.mlkit:text-recognition:16.0.1'
+  // Bundled Devanagari script support for Hindi/Marathi labels where present
+  implementation 'com.google.mlkit:text-recognition-devanagari:16.0.1'
+}

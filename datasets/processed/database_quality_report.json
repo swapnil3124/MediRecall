@@ -1,0 +1,16 @@
+{
+  "total_input": 528,
+  "accepted_valid_count": 526,
+  "rejected_error_count": 0,
+  "duplicate_count": 2,
+  "unresolved_incomplete_count": 10,
+  "missing_batch_count": 10,
+  "missing_manufacturer_count": 7,
+  "missing_expiry_count": 14,
+  "by_category": {
+    "REVISED_NSQ": 3,
+    "CENTRAL_NSQ": 191,
+    "SPURIOUS": 6,
+    "STATE_NSQ": 326
+  }
+}
